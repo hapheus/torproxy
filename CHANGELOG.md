@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.12] — 2026-12-09
+
+### Changed
+- **container**: Update the pinned Alpine base image from 3.24 to 3.25 (#159)
+- **ci**: Update pinned GitHub Actions for CI and release workflows (#158, #160)
+
 ## [2.7.11] — 2026-11-24
 
 ### Fixed
@@ -280,7 +286,8 @@ Sprint 1 security & contract correctness release.
 
 ---
 
-[Unreleased]: https://github.com/hapheus/torproxy/compare/v2.7.11...HEAD
+[Unreleased]: https://github.com/hapheus/torproxy/compare/v2.7.12...HEAD
+[2.7.12]: https://github.com/hapheus/torproxy/compare/v2.7.11...v2.7.12
 [2.7.11]: https://github.com/hapheus/torproxy/compare/v2.7.10...v2.7.11
 [2.7.10]: https://github.com/hapheus/torproxy/compare/v2.7.9...v2.7.10
 [2.7.9]: https://github.com/hapheus/torproxy/compare/v2.7.8...v2.7.9
