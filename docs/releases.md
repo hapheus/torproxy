@@ -91,6 +91,12 @@ If an upgraded image exhibits unexpected behavior in your environment:
 
 ## 6. Release Notes
 
+### 2.7.12 (Alpine base image and CI updates)
+
+- **Container Base Image (#159):** Updated the pinned Alpine Linux base image from 3.24 to 3.25.
+- **GitHub Actions (#158, #160):** Updated the pinned CI and release actions. The Scorecard workflow passed on `main` with the updated pin.
+- **Version Synchronization:** Updated package metadata, the lockfile, the OCI image label, and the MCP Registry manifest to 2.7.12.
+
 ### 2.7.11 (Scorecard workflow fix)
 
 - **CI Fix (#157):** Pinned `ossf/scorecard-action` back to `v2.5.0` (`fa7117db83c52d787ae5a89f350999701505d78e`) in `.github/workflows/scorecard.yml` because `v2.6.0` fails to pull `ghcr.io/ossf/scorecard-action:v2.6.0` (upstream missing manifest `404`).
