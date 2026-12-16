@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.13] — 2026-12-16
+
+### Changed
+- **deps**: Bump Ruff from 0.17.6 to 0.17.7 (#162)
+- **ci**: Bump the CodeQL actions from 4.39.5 to 4.39.6 and `softprops/action-gh-release` from 3.0.5 to 3.0.6 (#164)
+
+### Fixed
+- **ci**: Verify the GeoIP download and active Tor configuration without waiting for a second Tor bootstrap (#165)
+
 ## [2.7.12] — 2026-12-09
 
 ### Changed
@@ -286,7 +295,8 @@ Sprint 1 security & contract correctness release.
 
 ---
 
-[Unreleased]: https://github.com/hapheus/torproxy/compare/v2.7.12...HEAD
+[Unreleased]: https://github.com/hapheus/torproxy/compare/v2.7.13...HEAD
+[2.7.13]: https://github.com/hapheus/torproxy/compare/v2.7.12...v2.7.13
 [2.7.12]: https://github.com/hapheus/torproxy/compare/v2.7.11...v2.7.12
 [2.7.11]: https://github.com/hapheus/torproxy/compare/v2.7.10...v2.7.11
 [2.7.10]: https://github.com/hapheus/torproxy/compare/v2.7.9...v2.7.10
