@@ -456,50 +456,42 @@ runs:
           -p 8087:8080 \
           "${{ inputs.image_ref }}"
 
-        echo "Waiting for GeoIP files to be downloaded inside container..."
+        # Bootstrap and egress are verified separately. Check the GeoIP
+        # download and the running Tor configuration before a circuit is ready.
+        echo "Waiting for /status to report the downloaded GeoIP databases..."
         GEOIP_OK=false
-        for i in $(seq 1 30); do
-          if docker exec torproxy-canary-geoip sh -c 'test -s /var/lib/tor/geoip/geoip && test -s /var/lib/tor/geoip/geoip6'; then
+        for _ in {1..30}; do
+          if curl -fsS --connect-timeout 2 --max-time 5 http://localhost:8087/status 2>/dev/null |
+            jq -e '.geoip.auto_update == true and .geoip.source == "downloaded"' >/dev/null; then
             GEOIP_OK=true
             break
           fi
           sleep 2
         done
         if [ "$GEOIP_OK" != "true" ]; then
-          echo "❌ GeoIP auto-update did not download databases inside container"
+          echo "❌ /status did not report a successful GeoIP download"
           docker logs torproxy-canary-geoip || true
           exit 1
         fi
-        echo "✅ GeoIP databases downloaded inside container"
 
-        echo "Waiting for Tor bootstrap with downloaded GeoIP DB..."
-        BOOTSTRAPPED=false
-        for i in $(seq 1 36); do
-          STATUS_JSON=$(curl -s --connect-timeout 5 --max-time 10 http://localhost:8087/status || echo "{}")
-          STATUS=$(echo "$STATUS_JSON" | jq -r '.status // empty')
-          PROGRESS=$(curl -s --connect-timeout 2 --max-time 5 http://localhost:8087/health 2>/dev/null | jq -r '.tor.progress // empty' || true)
-          if [ "$STATUS" = "connected" ] || [ "$PROGRESS" = "100" ]; then
-            BOOTSTRAPPED=true
-            echo "✅ Tor connected with downloaded GeoIP DB (status=$STATUS, progress=$PROGRESS)"
-            SOURCE=$(echo "$STATUS_JSON" | jq -r '.geoip.source // "unknown"')
-            if [ "$SOURCE" != "downloaded" ]; then
-              echo "❌ /status geoip.source is '$SOURCE', expected 'downloaded' (silent fallback!)"
-              docker logs torproxy-canary-geoip || true
-              exit 1
-            fi
-            break
-          fi
-          if [ "$i" -eq 12 ] || [ "$i" -eq 24 ]; then
-            echo "⚠️ GeoIP Tor still at ${PROGRESS:-0}% after $((i * 5))s; restarting container to select a fresh directory mirror..."
-            docker restart torproxy-canary-geoip || true
-          fi
-          sleep 5
-        done
-        if [ "$BOOTSTRAPPED" != "true" ]; then
-          echo "❌ Tor failed to bootstrap with GeoIP auto-update enabled; container logs:"
-          docker logs torproxy-canary-geoip || true
-          exit 1
-        fi
+        docker exec torproxy-canary-geoip sh -c 'test -s /var/lib/tor/geoip/geoip && test -s /var/lib/tor/geoip/geoip6'
+        docker exec -i --user torproxy torproxy-canary-geoip python3 - <<'PYTHON'
+        from torproxy.adapters.tor_control import send_command
+
+        reply, error = send_command("GETCONF GeoIPFile GeoIPv6File ExitNodes")
+        if error or reply is None:
+            raise SystemExit(error or "Tor returned no configuration")
+        options = {line[4:] for line in reply.splitlines()}
+        expected = {
+            "GeoIPFile=/var/lib/tor/geoip/geoip",
+            "GeoIPv6File=/var/lib/tor/geoip/geoip6",
+            "ExitNodes={de}",
+        }
+        missing = expected - options
+        if missing:
+            raise SystemExit(f"Unexpected active Tor configuration. Missing: {', '.join(sorted(missing))}")
+        PYTHON
+        echo "✅ Tor is using the downloaded GeoIP databases and the DE exit preference"
         docker rm -f torproxy-canary-geoip
 
     # -------------------------------------------------------------

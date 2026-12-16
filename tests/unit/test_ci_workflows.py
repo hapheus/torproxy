@@ -95,6 +95,23 @@ def test_gateway_bootstrap_is_polled_inside_the_container_in_live_action() -> No
     )
 
 
+def test_geoip_canary_checks_live_configuration_without_waiting_for_a_circuit() -> None:
+    live = (
+        WORKFLOWS.parents[1] / ".github" / "actions" / "live-verification" / "action.yml"
+    ).read_text(encoding="utf-8")
+    geoip = live.split("- name: Verify GeoIP Database Availability & Auto-Update", 1)[1]
+    geoip = geoip.split("- name:", 1)[0]
+
+    assert "docker restart" not in geoip
+    assert ".tor.progress" not in geoip
+    assert "BOOTSTRAPPED" not in geoip
+    assert '.geoip.source == "downloaded"' in geoip
+    assert "GETCONF GeoIPFile GeoIPv6File ExitNodes" in geoip
+    assert "GeoIPFile=/var/lib/tor/geoip/geoip" in geoip
+    assert "GeoIPv6File=/var/lib/tor/geoip/geoip6" in geoip
+    assert "ExitNodes={de}" in geoip
+
+
 def test_pr_gate_runs_live_verification_before_merge() -> None:
     pr_gate = _read("pr-gate.yml")
     assert "live-image-verification" in pr_gate
