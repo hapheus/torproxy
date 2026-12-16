@@ -91,6 +91,13 @@ If an upgraded image exhibits unexpected behavior in your environment:
 
 ## 6. Release Notes
 
+### 2.7.13 (Ruff, GitHub Actions, and GeoIP canary updates)
+
+- **Development Tooling (#162):** Updated Ruff from 0.17.6 to 0.17.7.
+- **GitHub Actions (#164):** Updated the CodeQL actions from 4.39.5 to 4.39.6 and `softprops/action-gh-release` from 3.0.5 to 3.0.6.
+- **GeoIP Canary (#165):** Verifies the downloaded IPv4 and IPv6 databases and the active Tor configuration directly. The shared canary still runs separate live bootstrap and egress checks.
+- **Version Synchronization:** Updated package metadata, the lockfile, the OCI image label, and the MCP Registry manifest to 2.7.13.
+
 ### 2.7.12 (Alpine base image and CI updates)
 
 - **Container Base Image (#159):** Updated the pinned Alpine Linux base image from 3.24 to 3.25.
