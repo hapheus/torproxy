@@ -91,6 +91,13 @@ If an upgraded image exhibits unexpected behavior in your environment:
 
 ## 6. Release Notes
 
+### 2.7.14 (Alpine base image, Python tooling, and GitHub Actions updates)
+
+- **Container Base Image (#167):** Updated the pinned `alpine:3.25` base image digest from `6944791` to `deacde4`.
+- **Development Tooling (#168):** Updated `pyyaml` from `6.0.4` to `6.0.5`, `ruff` from `0.17.7` to `0.17.8`, and `mypy` from `2.4.1` to `2.5.0`.
+- **GitHub Actions (#169, #170):** Updated the CodeQL actions (`4.39.6` to `4.39.7`), `google/osv-scanner-action` (`2.7.1` to `2.8.1`), `softprops/action-gh-release` (`3.0.6` to `3.1.1`), and `peter-evans/dockerhub-description` (`5.0.0` to `5.0.1`).
+- **Version Synchronization:** Updated package metadata, the lockfile, the OCI image label, and the MCP Registry manifest to 2.7.14.
+
 ### 2.7.13 (Ruff, GitHub Actions, and GeoIP canary updates)
 
 - **Development Tooling (#162):** Updated Ruff from 0.17.6 to 0.17.7.
