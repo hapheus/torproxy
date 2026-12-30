@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.14] — 2026-12-30
+
+### Changed
+- **container**: Update the pinned `alpine:3.25` base image digest from `6944791` to `deacde4` (#167)
+- **deps**: Bump `pyyaml` from 6.0.4 to 6.0.5, `ruff` from 0.17.7 to 0.17.8, and `mypy` from 2.4.1 to 2.5.0 (#168)
+- **ci**: Bump the CodeQL actions from 4.39.6 to 4.39.7, `google/osv-scanner-action` from 2.7.1 to 2.8.1, `softprops/action-gh-release` from 3.0.6 to 3.1.1, and `peter-evans/dockerhub-description` from 5.0.0 to 5.0.1 (#169, #170)
+
 ## [2.7.13] — 2026-12-16
 
 ### Changed
@@ -295,7 +302,8 @@ Sprint 1 security & contract correctness release.
 
 ---
 
-[Unreleased]: https://github.com/hapheus/torproxy/compare/v2.7.13...HEAD
+[Unreleased]: https://github.com/hapheus/torproxy/compare/v2.7.14...HEAD
+[2.7.14]: https://github.com/hapheus/torproxy/compare/v2.7.13...v2.7.14
 [2.7.13]: https://github.com/hapheus/torproxy/compare/v2.7.12...v2.7.13
 [2.7.12]: https://github.com/hapheus/torproxy/compare/v2.7.11...v2.7.12
 [2.7.11]: https://github.com/hapheus/torproxy/compare/v2.7.10...v2.7.11
